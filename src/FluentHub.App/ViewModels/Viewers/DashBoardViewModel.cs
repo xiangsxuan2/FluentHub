@@ -69,6 +69,7 @@ namespace FluentHub.App.ViewModels.Viewers
 
 		private async Task LoadHomeContentsAsync()
 		{
+			// 这种写法更清晰, 比先用var接收再new要好,先看到更重要的类型名
 			RepositoryQueries repositoryQueries = new();
 
 			var repositoryResult = await repositoryQueries.GetAllAsync(App.AppSettings.SignedInUserName, 20);
@@ -79,6 +80,8 @@ namespace FluentHub.App.ViewModels.Viewers
 
 			_TopRepositories.Clear();
 
+			// [归类思想]硬编码的数字, 配置, 可以集中放在一起.
+			// 未来万一想改, 都可以找到集中的位置
 			if (items.Count < 6)
 			{
 				foreach (var item in items)
